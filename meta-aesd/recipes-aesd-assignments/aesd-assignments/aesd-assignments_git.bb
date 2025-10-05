@@ -6,7 +6,7 @@ SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-prudhvi-B00
 PV = "1.0+git${SRCPV}"
 #SRCREV = "2a9659a3cfd93590df1ec5a6929cafc79a0dc2ef"
 #SRCREV = "${AUTOREV}"
-SRCREV = "83f1b209a310e96e6af0155af5b87920130cc67d"
+SRCREV = "2a9659a3cfd93590df1ec5a6929cafc79a0dc2ef"
 
 
 S = "${WORKDIR}/git/server"
@@ -23,19 +23,10 @@ do_configure() {
     :
 }
 
-do_compile () {
-    echo "---- DEBUG: Using compiler ----"
-    echo "CC=${CC}"
-    echo "CFLAGS=${CFLAGS}"
-    echo "LDFLAGS=${LDFLAGS}"
-    echo "--------------------------------"
-
-    oe_runmake CC="${CC}" \
-               CFLAGS="${CFLAGS} --sysroot=${STAGING_DIR_TARGET}" \
-               LDFLAGS="${LDFLAGS} --sysroot=${STAGING_DIR_TARGET}"
+do_compile() {
+    # Explicitly invoke the target compiler instead of relying on CROSS_COMPILE
+    ${CC} ${CFLAGS} -o ${S}/aesdsocket ${S}/aesdsocket.c ${LDFLAGS}
 }
-
-
 
 do_install() {
     install -d ${D}${sysconfdir}/init.d
