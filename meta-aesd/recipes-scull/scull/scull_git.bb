@@ -11,9 +11,12 @@
 LICENSE = "Unknown"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=f098732a73b5f6f3430472f5b094ffdb"
 
-SRC_URI = "git://github.com/cu-ecen-aeld/assignment-7-prudhvibelide.git;protocol=https;branch=main \
-           file://0001-Limit-build-to-scull-and-misc-modules.patch \
-           "
+# SRC_URI = "git://github.com/cu-ecen-aeld/assignment-7-prudhvibelide.git;protocol=https;branch=main"
+# file://0001-Limit-build-to-scull-and-misc-modules.patch
+# ""
+
+SRC_URI = "git://github.com/cu-ecen-aeld/assignment-7-prudhvibelide.git;protocol=https;branch=main"
+
 
 # Modify these as desired
 PV = "1.0+git${SRCPV}"
